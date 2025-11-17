@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIKTOK H@CK By professor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff0050;
+            --secondary: #00f2fe;
+            --dark: #0f0f23;
+            --darker: #070711;
+            --light: #f0f0f0;
+            --gray: #8a8aa3;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.1;
+            color: var(--primary);
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(-100px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) translateX(100vw) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 0, 80, 0.5);
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .content-left h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .content-left p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .content-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 30px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--darker), #151528);
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .phone-screen i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .phone-screen h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .phone-screen p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .download-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .download-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .download-card {
+            background: rgba(15, 15, 35, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .download-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 0, 80, 0.2);
+        }
+
+        .download-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .download-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .download-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 80, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.4);
+        }
+
+        .btn i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .channel-section {
+            background: rgba(15, 15, 35, 0.7);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .channel-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .channel-section p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .channel-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+        }
+
+        .channel-btn:hover {
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-left h2 {
+                font-size: 2.2rem;
+            }
+            
+            .download-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation" id="backgroundAnimation"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-tiktok"></i>
+                <h1>TIKTOK H@CK METHOD</h1>
+            </div>
+        </header>
+        
+        <section class="main-content">
+            <div class="content-left">
+                <h2>Premium TikTok Hacking Tools & Methods</h2>
+                <p>Unlock the full potential of TikTok with our advanced hacking tools and techniques. Get access to exclusive features and enhance your TikTok experience.</p>
+                <p>Our methods are regularly updated to ensure compatibility with the latest TikTok versions.</p>
+                <a href="#downloads" class="btn">Get Started</a>
+            </div>
+            <div class="content-right">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <i class="fab fa-tiktok"></i>
+                        <h3>TikTok Premium</h3>
+                        <p>Unlocked Features</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="download-section" id="downloads">
+            <div class="section-title">
+                <h2>Download Tools</h2>
+                <p>Get access to our premium TikTok hacking tools and resources</p>
+            </div>
+            
+            <div class="download-cards">
+                <div class="download-card">
+                    <i class="fas fa-file-video"></i>
+                    <h3>Video Tutorial</h3>
+                    <p>Complete step-by-step guide to TikTok hacking methods with detailed instructions and explanations.</p>
+                    <a href="https://www.mediafire.com/file/awlk149d475g4gj/TIKTOK+H@CK+TERMUX+HACKERS.zip/file" class="btn" target="_blank"><i class="fas fa-download"></i> Download Tutorial</a>
+                </div>
+                
+                <div class="download-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Victim APK</h3>
+                    <p>Premium TikTok mod with enhanced features and unlocked capabilities for advanced users.</p>
+                    <a href="https://www.mediafire.com/file/49uwgd1lkc94hye/TIK_TOK_PREMIUM%25F0%259F%2592%258E_%25281%2529.apk/file" class="btn" target="_blank"><i class="fas fa-download"></i> Download APK</a>
+                </div>
+                
+                <div class="download-card">
+                    <i class="fas fa-user"></i>
+                    <h3>User APK</h3>
+                    <p>User application for TikTok account management with additional control features.</p>
+                    <a href="https://www.mediafire.com/file/l76lhir4ha4li6c/USER_APP%25F0%259F%2592%258E.apk/file" class="btn" target="_blank"><i class="fas fa-download"></i> Download APK</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="channel-section">
+            <h2>Join Our Community</h2>
+            <p>Get the latest updates, tools, and hacking techniques directly on WhatsApp. Join our channel to stay updated with new releases and methods.</p>
+            <a href="https://whatsapp.com/channel/0029VbBEE9FB4hdRFbhRtR3t" class="btn channel-btn" target="_blank"><i class="fab fa-whatsapp"></i> Join WhatsApp Channel</a>
+        </section>
+    </div>
+    
+    <footer>
+        <p>TIKTOK H@CK METHOD &copy; 2025 | MADE BY PROX Abdullah
+        </p>
+    </footer>
+
+    <script>
+        // Create animated floating icons in background
+        const backgroundAnimation = document.getElementById('backgroundAnimation');
+        const icons = ['fab fa-tiktok', 'fas fa-code', 'fas fa-terminal', 'fas fa-shield-alt', 
+                      'fas fa-lock', 'fas fa-key', 'fas fa-bug', 'fas fa-user-secret'];
+        
+        for (let i = 0; i < 25; i++) {
+            const icon = document.createElement('i');
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            icon.className = `floating-icon ${randomIcon}`;
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.animationDelay = Math.random() * 20 + 's';
+            icon.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+            backgroundAnimation.appendChild(icon);
+        }
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+<script type='text/javascript' src='//pl26635370.revenuecpmgate.com/0d/d6/68/0dd66892ae1350e1c2ac63bd9e54e111.js'></script></body>
+</html>
